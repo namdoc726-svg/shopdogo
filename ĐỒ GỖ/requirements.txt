@@ -1,0 +1,4 @@
+Django==5.2.19
+mssql-django==2.0.0
+pyodbc>=5.0
+Pillow>=11.0

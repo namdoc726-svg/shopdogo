@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load shop_extras %}
+
+{% block title %}Sản phẩm | ĐỒ GỖ THƠM SỨC{% endblock %}
+
+{% block content %}
+    <h1>Nội thất gỗ cho ngôi nhà của bạn</h1>
+    <p class="muted">Khám phá các sản phẩm được làm từ gỗ, chọn món đồ phù hợp với không gian sống.</p>
+    {% if products %}
+        <section class="product-grid">
+            {% for product in products %}
+                <article class="card">
+                    <a href="{% url 'products:detail' product.id %}">
+                        {% if product.image %}
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                        {% else %}
+                            <div class="product-image placeholder">Chưa có hình ảnh</div>
+                        {% endif %}
+                    </a>
+                    <div class="card-body">
+                        <h2><a href="{% url 'products:detail' product.id %}">{{ product.name }}</a></h2>
+                        <p class="price">{{ product.price|vnd }}</p>
+                        {% if product.quantity > 0 %}
+                            <p class="muted">Còn {{ product.quantity }} sản phẩm</p>
+                        {% else %}
+                            <p class="muted">Tạm hết hàng</p>
+                        {% endif %}
+                    </div>
+                </article>
+            {% endfor %}
+        </section>
+    {% else %}
+        <div class="panel">
+            <h2>Cửa hàng đang cập nhật sản phẩm</h2>
+            <p class="muted">Vui lòng quay lại sau hoặc liên hệ với cửa hàng để được tư vấn.</p>
+        </div>
+    {% endif %}
+{% endblock %}

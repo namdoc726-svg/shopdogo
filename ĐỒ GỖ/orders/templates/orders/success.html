@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load shop_extras %}
+
+{% block title %}Đặt hàng thành công | ĐỒ GỖ THƠM SỨC{% endblock %}
+
+{% block content %}
+    <section class="panel">
+        <h1>Cảm ơn bạn đã đặt hàng!</h1>
+        <p>Mã đơn hàng của bạn là <strong>{{ order.order_number }}</strong>.</p>
+        <p>Trạng thái hiện tại: {{ order.get_status_display }}.</p>
+        <p>Tổng tiền: <strong class="price">{{ order.total_amount|vnd }}</strong></p>
+        <a class="button" href="{% url 'products:list' %}">Tiếp tục mua sắm</a>
+    </section>
+{% endblock %}

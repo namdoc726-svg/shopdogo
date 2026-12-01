@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load shop_extras %}
+
+{% block title %}{{ product.name }} | ĐỒ GỖ THƠM SỨC{% endblock %}
+
+{% block content %}
+    <p><a href="{% url 'products:list' %}">← Xem tất cả sản phẩm</a></p>
+    <section class="detail-layout">
+        <div>
+            {% if product.image %}
+                <img class="product-image" src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+                <div class="product-image placeholder">Chưa có hình ảnh</div>
+            {% endif %}
+        </div>
+        <div>
+            <p class="muted">Mã sản phẩm: {{ product.code }}</p>
+            <h1>{{ product.name }}</h1>
+            <p class="price">{{ product.price|vnd }}</p>
+            <p>{{ product.description|linebreaksbr }}</p>
+            {% if product.quantity > 0 %}
+                <p class="muted">Còn {{ product.quantity }} sản phẩm</p>
+                <form method="post" action="{% url 'products:add_to_cart' product.id %}">
+                    {% csrf_token %}
+                    <div class="form-row">
+                        <label for="quantity">Số lượng</label>
+                        <input id="quantity" name="quantity" type="number" min="1" max="{{ product.quantity }}" value="1" required>
+                    </div>
+                    <button class="button" type="submit">Thêm vào giỏ hàng</button>
+                </form>
+            {% else %}
+                <p class="muted">Sản phẩm hiện đang hết hàng.</p>
+            {% endif %}
+        </div>
+    </section>
+{% endblock %}

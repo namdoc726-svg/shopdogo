@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load shop_extras %}
+
+{% block title %}Thanh toán | ĐỒ GỖ THƠM SỨC{% endblock %}
+
+{% block content %}
+    <h1>Thông tin đặt hàng</h1>
+    <div class="detail-layout">
+        <section class="panel">
+            <form method="post">
+                {% csrf_token %}
+                {{ form.non_field_errors }}
+                {% for field in form %}
+                    <div class="form-row">
+                        {{ field.label_tag }}
+                        {{ field }}
+                        {{ field.errors }}
+                    </div>
+                {% endfor %}
+                <button class="button" type="submit">Xác nhận đặt hàng</button>
+            </form>
+        </section>
+        <aside class="panel">
+            <h2>Đơn hàng của bạn</h2>
+            {% for item in items %}
+                <p>{{ item.product.name }} × {{ item.quantity }}<br>
+                    <strong>{{ item.line_total|vnd }}</strong></p>
+            {% endfor %}
+            <hr>
+            <p class="price">Tổng cộng: {{ total|vnd }}</p>
+        </aside>
+    </div>
+{% endblock %}

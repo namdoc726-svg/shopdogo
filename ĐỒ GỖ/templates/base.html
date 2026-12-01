@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Đồ Gỗ{% endblock %}</title>
+    <style>
+        :root { color-scheme: light; --ink: #29231d; --muted: #71685f; --wood: #80552f; --paper: #fbf8f3; --line: #e8dfd3; }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 system-ui, sans-serif; }
+        header { background: #fff; border-bottom: 1px solid var(--line); }
+        nav, main, footer { width: min(1120px, calc(100% - 32px)); margin: auto; }
+        nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+        a { color: var(--wood); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .brand { color: var(--ink); font-size: 1.35rem; font-weight: 750; letter-spacing: .03em; }
+        .nav-links { display: flex; gap: 22px; }
+        main { min-height: 75vh; padding: 38px 0 56px; }
+        h1, h2, p { margin-top: 0; }
+        .muted { color: var(--muted); }
+        .button { display: inline-block; border: 0; border-radius: 6px; padding: 10px 16px; background: var(--wood); color: white; font: inherit; cursor: pointer; }
+        .button:hover { background: #654121; text-decoration: none; }
+        .button:disabled { background: #aaa; cursor: not-allowed; }
+        .messages { padding: 0; list-style: none; }
+        .messages li { margin: 10px 0; padding: 10px 14px; border-radius: 5px; background: #fff3cd; }
+        .messages .success { background: #e2f2e7; }
+        .messages .error { background: #f9e3df; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px; }
+        .card, .panel { overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+        .card img, .product-image { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #eee5da; }
+        .placeholder { display: grid; place-items: center; color: var(--muted); }
+        .card-body, .panel { padding: 20px; }
+        .price { color: var(--wood); font-size: 1.12rem; font-weight: 700; }
+        .detail-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr); gap: 36px; align-items: start; }
+        .detail-layout .product-image { border-radius: 8px; }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; background: #fff; }
+        th, td { padding: 12px; border-bottom: 1px solid var(--line); text-align: left; }
+        input, textarea, select { width: 100%; padding: 10px; border: 1px solid #cfc5b9; border-radius: 5px; font: inherit; }
+        input[type=number] { width: 90px; }
+        .form-row { margin-bottom: 16px; }
+        .form-row label { display: block; margin-bottom: 5px; font-weight: 600; }
+        .errorlist { color: #a32116; }
+        footer { padding: 20px 0; color: var(--muted); border-top: 1px solid var(--line); }
+        @media (max-width: 700px) {
+            .detail-layout { grid-template-columns: 1fr; }
+            nav { align-items: flex-start; flex-direction: column; padding: 12px 0; gap: 8px; }
+            .nav-links { gap: 14px; flex-wrap: wrap; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a class="brand" href="{% url 'products:list' %}">ĐỒ GỖ THƠM SỨC</a>
+            <div class="nav-links">
+                <a href="{% url 'products:list' %}">Sản phẩm</a>
+                <a href="{% url 'products:cart' %}">Giỏ hàng</a>
+                <a href="{% url 'admin:index' %}">Quản lý cửa hàng</a>
+            </div>
+        </nav>
+    </header>
+    <main>
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li class="{{ message.tags }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+    <footer>ĐỒ GỖ THƠM SỨC · Tư vấn và đặt hàng trực tuyến</footer>
+</body>
+</html>
